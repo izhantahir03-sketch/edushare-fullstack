@@ -7,7 +7,7 @@ exports.uploadNote = (req, res) => {
   const sql = "INSERT INTO notes (title, filename, uploader_name, subject_id) VALUES (?, ?, ?, ?)";
   db.query(sql, [title, filename, uploader_name, subject_id], (err) => {
     if (err) return res.status(500).json(err);
-    res.redirect("/");
+    res.json({ message: "Note uploaded and pending approval" });
   });
 };
 

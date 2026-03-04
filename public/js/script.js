@@ -1,3 +1,4 @@
+// Load approved notes (Library)
 function loadNotes(subjectId = "all") {
   fetch(`/api/notes?subjectId=${subjectId}`)
     .then(res => res.json())
@@ -30,8 +31,41 @@ function loadNotes(subjectId = "all") {
       });
     });
 
-  closeSidebar();
+ 
 }
 
 // Load all notes initially
 loadNotes();
+
+
+// Admin Pending
+fetch("/api/admin/pending")
+  .then(res => res.json())
+  .then(data => {
+    const container = document.getElementById("pending");
+    if(container){
+      data.forEach(note => {
+        container.innerHTML += `
+          <tr>
+            <td>${note.id}</td>
+            <td>${note.title}</td>
+            <td>${note.uploader_name}</td>
+            <td>
+              <button onclick="approve(${note.id})" class="btn btn-success btn-sm">Approve</button>
+              <button onclick="del(${note.id})" class="btn btn-danger btn-sm">Delete</button>
+            </td>
+          </tr>
+        `;
+      });
+    }
+  });
+
+function approve(id){
+  fetch(`/api/admin/approve/${id}`, { method: "PUT" })
+    .then(() => location.reload());
+}
+
+function del(id){
+  fetch(`/api/admin/delete/${id}`, { method: "DELETE" })
+    .then(() => location.reload());
+}
